@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>VIEYD — Video Sharing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">VIEYD<span>.</span></a>
+    <button id="adminToggle" class="outline-btn">Admin</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">VIDEO SHARING</p>
+      <h1>Video, tinggal <span>putar.</span></h1>
+      <p class="sub">Temukan dan tonton video yang dibagikan di VIEYD.</p>
+    </section>
+
+    <section id="adminPanel" class="panel hidden">
+      <div class="panel-head">
+        <div><p class="eyebrow">AREA ADMIN</p><h2>Kelola video</h2></div>
+        <button id="logoutBtn" class="outline-btn hidden">Keluar</button>
+      </div>
+      <form id="loginForm" class="stack">
+        <label>Email admin<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">Masuk sebagai admin</button>
+      </form>
+      <form id="uploadForm" class="stack hidden">
+        <label>Judul video<input id="videoTitle" maxlength="100" placeholder="Contoh: Video pertama" required></label>
+        <label>Pilih video<input id="videoFile" type="file" accept="video/*" required></label>
+        <p class="hint">Gunakan file video yang ukurannya sesuai batas penyimpanan gratis akun lu.</p>
+        <button class="primary" type="submit">Upload video</button>
+        <p id="uploadStatus" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="watchSection" class="watch hidden">
+      <button id="backBtn" class="text-btn">← Semua video</button>
+      <video id="player" controls playsinline preload="metadata"></video>
+      <h2 id="watchTitle"></h2>
+      <div class="share-row"><input id="shareLink" readonly><button id="copyBtn" class="outline-btn">Salin link</button></div>
+    </section>
+
+    <section id="librarySection">
+      <div class="section-head"><h2>Video terbaru</h2><span id="videoCount" class="muted"></span></div>
+      <div id="videoGrid" class="grid"><p class="muted">Memuat video...</p></div>
+    </section>
+    <p id="notice" class="notice" aria-live="polite"></p>
+  </main>
+  <footer>© <span id="year"></span> VIEYD. Share your video.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
